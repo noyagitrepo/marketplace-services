@@ -1,0 +1,648 @@
+/* ============================================================
+   ESTILOS GLOBALES — Header, Hero y Footer compartidos
+   Usados por includes/header.view.php e includes/footer.view.php
+   en TODAS las páginas del sitio (auth, cliente, técnico).
+   Pensado para trabajar junto a las clases de Bootstrap, no en
+   reemplazo de ellas: acá solo queda lo que Bootstrap no resuelve
+   por sí solo (imagen de fondo del banner, paleta de marca, etc).
+   ============================================================ */
+
+:root {
+    --brand-primary: #1a2a75;
+    --brand-primary-light: #273ba0;
+    --brand-accent: #c0392b;
+    --brand-bg: #f4f6fb;
+}
+
+body {
+    background-color: var(--brand-bg);
+}
+
+/* ---------- Navbar global ---------- */
+.navbar-marktech {
+    background-color: var(--brand-primary);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .12);
+}
+
+.navbar-marktech .navbar-brand {
+    font-weight: 700;
+    letter-spacing: .5px;
+    color: #ffffff;
+}
+
+.navbar-marktech .brand-logo-img {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    object-fit: cover;
+    flex-shrink: 0;
+    background-color: #ffffff;
+}
+
+.navbar-marktech .nav-link {
+    color: rgba(255, 255, 255, .85);
+}
+
+.navbar-marktech .nav-link:hover,
+.navbar-marktech .nav-link.active {
+    color: #ffffff;
+}
+
+/* ---------- Menú de perfil en el header (avatar + desplegable) ---------- */
+.nav-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: #e9ecef;
+    border: 2px solid rgba(255, 255, 255, .85);
+}
+
+.navbar-marktech .nav-perfil {
+    padding-top: .25rem;
+    padding-bottom: .25rem;
+}
+
+.navbar-marktech .nav-perfil-nombre {
+    font-weight: 600;
+}
+
+.menu-perfil {
+    min-width: 260px;
+    border-radius: 12px;
+    padding-top: 0;
+    overflow: hidden;
+}
+
+.menu-perfil-cabecera {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding: 1rem;
+}
+
+.menu-perfil-avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: #e9ecef;
+}
+
+/* ---------- Barra de "Volver" (debajo de la navbar) ---------- */
+.back-bar {
+    background-color: #ffffff;
+    border-bottom: 1px solid #e0e0e0;
+    padding: .6rem 0;
+}
+
+.btn-volver {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    font-weight: 600;
+    font-size: .95rem;
+    color: var(--brand-primary);
+    text-decoration: none;
+    padding: .35rem .75rem;
+    border-radius: 8px;
+    transition: background-color .2s ease;
+}
+
+.btn-volver:hover {
+    background-color: var(--brand-bg);
+    color: var(--brand-primary);
+}
+
+/* ---------- Hero / banner principal ---------- */
+.main-header {
+    background-color: var(--brand-primary);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-blend-mode: multiply;
+    padding: 3.5rem 1rem;
+    border-bottom: 4px solid var(--brand-accent);
+}
+
+.main-header h1 {
+    color: #ffffff;
+    font-weight: 700;
+    max-width: 780px;
+}
+
+.main-header p.lead {
+    color: rgba(255, 255, 255, .85);
+    max-width: 620px;
+}
+
+/* ---------- Footer global ---------- */
+.main-footer {
+    background-color: var(--brand-primary);
+    color: #ffffff;
+    padding: 3rem 0 1.5rem;
+    margin-top: 3rem;
+}
+
+.main-footer h3 {
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: .75rem;
+}
+
+.main-footer ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.main-footer li {
+    margin-bottom: .5rem;
+}
+
+.main-footer a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: .9rem;
+    opacity: .9;
+}
+
+.main-footer a:hover {
+    text-decoration: underline;
+    opacity: 1;
+}
+
+.main-footer .footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, .25);
+    margin-top: 2rem;
+    padding-top: 1rem;
+    text-align: center;
+    font-size: .85rem;
+    opacity: .8;
+}
+
+.main-footer .icono-red {
+    font-size: 1.6rem;
+    margin-right: .75rem;
+    text-decoration: none;
+    display: inline-block;
+    color: #ffffff;
+}
+
+.main-footer .instagram:hover { color: #e1306c; }
+.main-footer .facebook:hover { color: #1877f2; }
+.main-footer .whatsapp:hover { color: #25d366; }
+
+/* ---------- Tarjetas de perfil (técnicos / clientes) ----------
+   Se usan dentro de la grilla de Bootstrap (row / col-*); acá
+   solo queda la parte "de marca": borde, sombra y hover. */
+.profile-card {
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 14px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    transition: box-shadow .2s ease, border-color .2s ease;
+    cursor: pointer;
+    height: 100%;
+}
+
+.profile-card:hover {
+    border-color: #c9d2e8;
+    box-shadow: 0 8px 20px rgba(26, 42, 117, 0.1);
+}
+
+/* Tarjetas informativas (no clicables): mismo lenguaje visual que
+   .profile-card pero sin el cursor "pointer" ni la reacción al hover. */
+.info-card {
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 14px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    height: 100%;
+}
+
+/* ---------- Tabs en forma de segmented control ----------
+   Reemplaza el look de btn-group + btn-outline-primary "cuadrado"
+   por pastillas dentro de una cápsula gris, sin usar transform. */
+.tab-pills {
+    background-color: #e9ecf6;
+    border-radius: 999px;
+    padding: .3rem;
+    display: inline-flex;
+    gap: .25rem;
+}
+
+.tab-pills .btn {
+    border: none;
+    border-radius: 999px;
+    font-weight: 600;
+    padding: .5rem 1.25rem;
+    color: var(--brand-primary);
+    background-color: transparent;
+}
+
+.tab-pills .btn:hover {
+    background-color: rgba(26, 42, 117, .08);
+    color: var(--brand-primary);
+}
+
+.tab-pills .btn.active {
+    background-color: var(--brand-primary);
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(26, 42, 117, .35);
+}
+
+/* ---------- Insignia circular con ícono, para títulos de sección ---------- */
+.icon-badge {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 10px;
+    background-color: var(--brand-bg);
+    color: var(--brand-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 1rem;
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+}
+
+/* ---------- Banner de calificación propia (cliente / técnico) ---------- */
+.rating-banner {
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 14px;
+    padding: 1rem 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.rating-banner .rating-icon {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    background-color: #fff4d6;
+    color: #a9740a;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+}
+
+.rating-banner .rating-valor {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--brand-primary);
+}
+
+/* ---------- Foco de formulario acorde a la marca ---------- */
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--brand-primary-light);
+    box-shadow: 0 0 0 .2rem rgba(39, 59, 160, .15);
+}
+
+/* ---------- Botones de acción circulares (aceptar / rechazar) ----------
+   El hover cambia de color y sombra, nunca de tamaño (sin transform). */
+.accion-circular {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: none;
+    color: #ffffff;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    font-size: 1.1rem;
+    transition: box-shadow .2s ease, background-color .2s ease;
+}
+
+.accion-circular:hover {
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+}
+
+/* ---------- Estado vacío (compartido cliente / técnico) ---------- */
+.empty-state {
+    background-color: #ffffff;
+    border: 1px dashed #c9d2e8;
+    border-radius: 14px;
+    padding: 3rem 1.5rem;
+}
+
+.empty-state-icon {
+    font-size: 2.5rem;
+    color: var(--brand-primary-light);
+    opacity: .6;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.empty-state-compact {
+    padding: 1.5rem 1.5rem;
+}
+
+.empty-state-compact .empty-state-icon {
+    font-size: 1.5rem;
+    margin-bottom: .5rem;
+}
+
+/* ---------- Tarjetas de pedido con acento de color por estado ---------- */
+.pedido-card {
+    border-left: 4px solid #e0e0e0;
+}
+
+.pedido-card-pendiente {
+    border-left-color: #f0ad4e;
+}
+
+.pedido-card-por_confirmar {
+    border-left-color: #0dcaf0;
+}
+
+.pedido-card-aceptado {
+    border-left-color: #2e7d4f;
+}
+
+.pedido-card-en_camino,
+.pedido-card-en_curso {
+    border-left-color: var(--brand-primary-light);
+}
+
+.pedido-card-rechazado {
+    border-left-color: var(--brand-accent);
+}
+
+/* ---------- Tarjetas de opción (radios de dirección, etc.) ----------
+   El radio nativo sigue ahí (accesible, sin JS extra), pero la card
+   que lo envuelve reacciona con color/borde al pasar el mouse o al
+   quedar seleccionada. Nada de transform: solo borde y fondo. */
+.option-card {
+    display: flex;
+    align-items: flex-start;
+    gap: .75rem;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    padding: .85rem 1rem;
+    cursor: pointer;
+    transition: border-color .15s ease, background-color .15s ease;
+    margin-bottom: .6rem;
+}
+
+.option-card:hover {
+    border-color: var(--brand-primary-light);
+    background-color: var(--brand-bg);
+}
+
+.option-card:has(.form-check-input:checked) {
+    border-color: var(--brand-primary);
+    background-color: #eef1fb;
+}
+
+.option-card .form-check-input {
+    margin-top: .3rem;
+    flex-shrink: 0;
+}
+
+.option-card .form-check-label {
+    cursor: pointer;
+}
+
+/* ---------- Input de archivos con look de "zona de carga" ---------- */
+.form-control[type="file"] {
+    padding: .55rem .75rem;
+}
+
+.form-control[type="file"]::file-selector-button {
+    background-color: var(--brand-bg);
+    color: var(--brand-primary);
+    border: 1px solid #c9d2e8;
+    border-radius: 8px;
+    padding: .4rem .9rem;
+    font-weight: 600;
+    margin-right: .9rem;
+    transition: background-color .15s ease;
+}
+
+.form-control[type="file"]:hover::file-selector-button {
+    background-color: #e3e7f8;
+}
+
+.profile-card .avatar,
+.info-card .avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--brand-primary-light);
+}
+
+/* Espacio de foto: usamos una foto genérica (misma para todos) ya
+   que todavía no hay fotos reales de perfil por usuario en la base
+   de datos. Se usa tanto en las tarjetas de técnicos como en las
+   opiniones de clientes. */
+.avatar-generico {
+    object-fit: cover;
+    background-color: #e9ecef;
+}
+
+.avatar-sm {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
+
+.servicio-nombre {
+    color: var(--brand-accent);
+}
+
+/* ---------- Nombre que lleva al perfil de la persona ---------- */
+.link-perfil {
+    color: inherit;
+    text-decoration: none;
+}
+
+.link-perfil:hover {
+    color: var(--brand-primary-light);
+    text-decoration: underline;
+}
+
+/* ---------- Aviso "el técnico va a ir a tu hogar" ---------- */
+.visita-aviso {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    background-color: #eaf6ef;
+    border: 1px solid #c9e6d4;
+    border-radius: 12px;
+    padding: .65rem .85rem;
+}
+
+.visita-aviso > i {
+    font-size: 1.4rem;
+    color: #2e7d4f;
+}
+
+/* ---------- Aviso "un técnico quiere tomar tu pedido" (el cliente responde) ---------- */
+.visita-aviso-confirmar {
+    background-color: #eaf4fb;
+    border-color: #c6dff0;
+}
+
+/* ---------- Etapas de un pedido (barra de progreso) ----------
+   Enviado > Tomado > Confirmado > En camino > Trabajando > Finalizado.
+   Se dibuja con renderEtapas() de includes/pedidos.php. */
+.etapas {
+    list-style: none;
+    display: flex;
+    margin: .85rem 0 1rem;
+    padding: 0;
+}
+
+.etapa {
+    flex: 1 1 0;
+    min-width: 0;
+    position: relative;
+    text-align: center;
+}
+
+/* Línea que une cada etapa con la anterior. */
+.etapa::before {
+    content: "";
+    position: absolute;
+    top: 13px;
+    left: -50%;
+    width: 100%;
+    height: 3px;
+    background-color: #e0e0e0;
+}
+
+.etapa:first-child::before {
+    display: none;
+}
+
+.etapa-punto {
+    position: relative;
+    z-index: 1;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #e0e0e0;
+    color: #ffffff;
+    font-size: .72rem;
+}
+
+.etapa-nombre {
+    display: block;
+    margin-top: .3rem;
+    font-size: .7rem;
+    line-height: 1.15;
+    color: #6c757d;
+}
+
+.etapa-fecha {
+    display: block;
+    min-height: .9rem;
+    font-size: .65rem;
+    color: #8a93a6;
+}
+
+.etapa-hecha::before,
+.etapa-actual::before {
+    background-color: #2e7d4f;
+}
+
+.etapa-hecha .etapa-punto {
+    background-color: #2e7d4f;
+}
+
+.etapa-actual .etapa-punto {
+    background-color: var(--brand-primary-light);
+    box-shadow: 0 0 0 4px rgba(39, 59, 160, .18);
+}
+
+.etapa-actual .etapa-nombre {
+    color: var(--brand-primary);
+    font-weight: 700;
+}
+
+/* ---------- Estrellas de calificación (global) ---------- */
+.estrellas { display: inline-flex; align-items: center; gap: 3px; line-height: 1; font-size: 1.05rem; color: #f5a623; }
+.estrellas.estrellas-sm { font-size: .95rem; }
+.estrellas i { width: 1em; text-align: center; flex-shrink: 0; }
+.estrellas .fa-regular.fa-star { color: #c9ced6; font-weight: 900; }
+.estrellas .fa-regular.fa-star::before { content: "\f005"; }
+.estrellas .fa-star-half-stroke { color: #f5a623; }
+.rating-banner .rating-icon i { line-height: 1; }
+
+/* ---------- Pestañas de pedidos (Pedir técnico / Pedidos activos / Realizados) ---------- */
+.tabs-pedidos { display: inline-flex; flex-wrap: wrap; gap: .35rem; background: #e9ecf6; border-radius: 999px; padding: .3rem; }
+.tab-pedido { position: relative; border: 0; background: transparent; color: var(--brand-primary); font-weight: 600; padding: .55rem 1.2rem; border-radius: 999px; display: inline-flex; align-items: center; gap: .5rem; cursor: pointer; transition: background-color .15s; }
+.tab-pedido:hover { background: rgba(26, 42, 117, .08); }
+.tab-pedido.activa { background: var(--brand-primary); color: #fff; box-shadow: 0 2px 6px rgba(26, 42, 117, .35); }
+.tab-cuenta { background: rgba(26, 42, 117, .12); color: inherit; border-radius: 999px; font-size: .75rem; padding: .05rem .5rem; min-width: 1.4rem; text-align: center; }
+.tab-pedido.activa .tab-cuenta { background: rgba(255, 255, 255, .25); }
+/* Aviso de novedades: círculo rojo anaranjado con "!" que late hasta que se abre la pestaña */
+.tab-alerta { position: absolute; top: -9px; right: -5px; width: 1.45rem; height: 1.45rem; border-radius: 50%; background: linear-gradient(135deg, #ff4b2b, #ff8a00); color: #fff; font-weight: 800; font-size: .85rem; line-height: 1.45rem; text-align: center; border: 2px solid #fff; box-shadow: 0 0 0 0 rgba(255, 90, 30, .7); animation: alertaLatido 1.4s infinite; }
+.tab-alerta[hidden] { display: none; }
+@keyframes alertaLatido { 0% { box-shadow: 0 0 0 0 rgba(255, 90, 30, .7); transform: scale(1); } 60% { box-shadow: 0 0 0 10px rgba(255, 90, 30, 0); transform: scale(1.12); } 100% { box-shadow: 0 0 0 0 rgba(255, 90, 30, 0); transform: scale(1); } }
+.panel-pedido[hidden] { display: none; }
+@media (max-width: 575.98px) { .tabs-pedidos { border-radius: 18px; } .tab-pedido { padding: .5rem .8rem; font-size: .9rem; } }
+
+/* ---------- Botón de modo noche / día (navbar) ----------
+   Es un <a> y no un <button> a propósito: auth/style.css le da estilo
+   global a todos los <button> (ancho 100%, alto 46px, sombra...). */
+.navbar-marktech .theme-toggle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, .12);
+    border: 1px solid rgba(255, 255, 255, .28);
+    text-decoration: none;
+    font-size: 1rem;
+    transition: background-color .2s ease;
+}
+
+.navbar-marktech .theme-toggle:hover {
+    background-color: rgba(255, 255, 255, .24);
+    color: #ffffff;
+}
+
+/* Modo día: se ve la luna (para ir a la noche). Modo noche: se ve el sol. */
+.theme-toggle .theme-icon-sun { display: none; }
+html[data-theme="dark"] .theme-toggle .theme-icon-moon { display: none; }
+html[data-theme="dark"] .theme-toggle .theme-icon-sun  { display: inline-block; }
+
+/* ---------- Botón del menú (hamburguesa) en celular ----------
+   auth/style.css le da estilo global a todos los <button> (ancho 100%,
+   alto 46px, fondo azul, sombra); acá se anula solo para este botón
+   para que quede chico, al lado del botón de modo noche. */
+.navbar-marktech .navbar-toggler,
+.navbar-marktech .navbar-toggler:hover,
+.navbar-marktech .navbar-toggler:active {
+    width: auto;
+    height: 38px;
+    padding: .25rem .6rem;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, .45);
+    border-radius: 10px;
+    box-shadow: none;
+    transform: none;
+}
+
+.navbar-marktech .navbar-toggler:hover {
+    background-color: rgba(255, 255, 255, .12);
+}

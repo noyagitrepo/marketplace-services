@@ -1,0 +1,164 @@
+/* Estilos específicos de la sección "técnico".
+   El header, el footer, las tarjetas, las pestañas (.tabs-pedidos), las estrellas y los
+   estados vacíos ya vienen de Bootstrap + includes/style.css (los mismos que usa el
+   cliente). Acá quedan los detalles propios del técnico; las primeras reglas repiten las de
+   cliente/style.css para que las dos secciones se vean igual. */
+
+/* ---------- Igual que en cliente/style.css ---------- */
+.section-eyebrow {
+    color: var(--brand-primary-light);
+    font-weight: 700;
+    font-size: .8rem;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    margin: 0;
+}
+
+.section-divider {
+    border: none;
+    border-top: 2px solid #e3e7f3;
+    opacity: 1;
+}
+
+.btn-cta {
+    border-radius: 999px;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+}
+
+.icono-dato {
+    color: var(--brand-primary-light);
+    width: 1rem;
+    text-align: center;
+}
+
+.servicio-item {
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    padding: .85rem 1rem;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.servicio-progress {
+    height: 8px;
+    border-radius: 999px;
+    background-color: var(--brand-bg);
+}
+
+.servicio-progress .progress-bar { border-radius: 999px; }
+
+.servicio-item.rango-oro    { border-left: 5px solid #d4a017; }
+.servicio-item.rango-plata  { border-left: 5px solid #9aa5b1; }
+.servicio-item.rango-bronce { border-left: 5px solid #b0702f; }
+.servicio-item.rango-azul   { border-left: 5px solid #2f6fdb; }
+.servicio-item.rango-oro    .servicio-nombre { color: #b8860b; }
+.servicio-item.rango-plata  .servicio-nombre { color: #6c7a89; }
+.servicio-item.rango-bronce .servicio-nombre { color: #9a5b1f; }
+.servicio-item.rango-azul   .servicio-nombre { color: #2f6fdb; }
+.servicio-item.rango-oro    .progress-bar { background-color: #d4a017; }
+.servicio-item.rango-plata  .progress-bar { background-color: #9aa5b1; }
+.servicio-item.rango-bronce .progress-bar { background-color: #b0702f; }
+.servicio-item.rango-azul   .progress-bar { background-color: #2f6fdb; }
+
+.opinion-card {
+    position: relative;
+    overflow: hidden;
+}
+
+/* ---------- Pestañas como enlaces ---------- */
+a.tab-pedido,
+a.tab-pedido:hover {
+    text-decoration: none;
+}
+
+a.tab-pedido:not(.activa):hover {
+    color: var(--brand-primary);
+}
+
+a.tab-pedido.activa,
+a.tab-pedido.activa:hover {
+    color: #fff;
+}
+
+/* ---------- Propio del técnico ---------- */
+
+/* Puntito verde que late: indica que la lista se actualiza sola. */
+.punto-vivo {
+    display: inline-block;
+    width: .55rem;
+    height: .55rem;
+    margin-right: .35rem;
+    border-radius: 50%;
+    background-color: #2e9e5b;
+    box-shadow: 0 0 0 0 rgba(46, 158, 91, .6);
+    animation: puntoVivo 2s infinite;
+    vertical-align: middle;
+}
+
+@keyframes puntoVivo {
+    0%   { box-shadow: 0 0 0 0 rgba(46, 158, 91, .55); }
+    70%  { box-shadow: 0 0 0 7px rgba(46, 158, 91, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(46, 158, 91, 0); }
+}
+
+/* Etiqueta de especialidad. */
+.chip-esp {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    background-color: var(--brand-bg);
+    color: var(--brand-primary);
+    font-size: .8rem;
+    font-weight: 600;
+    padding: .25rem .7rem;
+    border-radius: 999px;
+}
+
+/* Foto adjunta a un pedido. */
+.foto-pedido {
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid #e0e0e0;
+}
+
+/* Nota sobre los datos de contacto bloqueados. */
+.aviso-contacto {
+    background-color: var(--brand-bg);
+    border-radius: 10px;
+    padding: .55rem .8rem;
+    font-size: .85rem;
+    color: #5b6478;
+}
+
+.aviso-contacto i {
+    margin-right: .35rem;
+    color: var(--brand-primary-light);
+}
+
+/* "Esperando al cliente": el ícono hereda el azul del aviso (el verde es del aviso de visita). */
+.visita-aviso-confirmar > i { color: #1f6f9f; }
+
+/* Un pedido que acaba de llegar se resalta un momento. */
+.card-nueva > .pedido-card {
+    animation: cardNueva 3.5s ease-out;
+}
+
+@keyframes cardNueva {
+    0%   { box-shadow: 0 0 0 3px rgba(39, 59, 160, .55), 0 8px 20px rgba(39, 59, 160, .18); }
+    100% { box-shadow: 0 2px 8px rgba(0, 0, 0, .04); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .punto-vivo,
+    .card-nueva > .pedido-card { animation: none; }
+}
+
+/* ---------- Modo noche (los colores base salen de las variables de dark.css) ---------- */
+html:where([data-theme="dark"]) .aviso-contacto { color: var(--d-muted); }
+html:where([data-theme="dark"]) .foto-pedido { border-color: var(--d-border); }
+html:where([data-theme="dark"]) .visita-aviso-confirmar > i { color: #5fd0f0; }
+html:where([data-theme="dark"]) .servicio-progress { background-color: var(--d-surface-2); }
+html:where([data-theme="dark"]) .chip-esp { color: var(--d-text); background-color: var(--d-surface-2); }

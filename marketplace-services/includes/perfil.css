@@ -1,0 +1,397 @@
+/* ============================================================
+   PERFIL ESTILO LINKEDIN
+   Usado por includes/perfil.view.php (perfil propio y ajeno,
+   de técnicos y de clientes).
+   ============================================================ */
+
+.perfil-li .li-card {
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    margin-bottom: .75rem;
+    overflow: hidden;
+}
+
+/* ---------- Cabecera ---------- */
+.li-banner {
+    height: 200px;
+    background-color: var(--brand-primary);
+    background-image: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-primary-light) 100%);
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.li-hero-body {
+    position: relative;
+    padding: 0 1.5rem 1.5rem;
+}
+
+.li-avatar {
+    width: 152px;
+    height: 152px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #ffffff;
+    background-color: #e9ecef;
+    margin-top: -88px;
+    display: block;
+}
+
+.li-hero-row {
+    margin-top: .5rem;
+}
+
+.li-nombre {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 0;
+    line-height: 1.25;
+}
+
+.li-titular {
+    font-size: 1.05rem;
+    margin: .15rem 0 .5rem;
+    color: #2b2b2b;
+}
+
+.li-meta {
+    font-size: .9rem;
+    color: #666666;
+    margin-bottom: .35rem;
+}
+
+.li-meta i {
+    width: 1rem;
+    text-align: center;
+}
+
+.li-link {
+    color: var(--brand-primary-light);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.li-link:hover {
+    text-decoration: underline;
+}
+
+.li-side-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: .6rem;
+}
+
+.li-side-list li {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    font-size: .9rem;
+    font-weight: 600;
+}
+
+.li-logo {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 6px;
+    background-color: var(--brand-bg);
+    color: var(--brand-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.li-logo-lg {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 8px;
+    font-size: 1.2rem;
+}
+
+.li-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-top: 1rem;
+}
+
+.li-pill {
+    border-radius: 999px;
+    font-weight: 600;
+    padding-left: 1.1rem;
+    padding-right: 1.1rem;
+}
+
+/* Botones redondos de ícono (lápiz, cámara) */
+.li-icon-btn {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    border: none;
+    background-color: transparent;
+    color: #555555;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color .15s ease;
+}
+
+.li-icon-btn:hover {
+    background-color: #eef1f6;
+}
+
+.li-banner-edit {
+    position: absolute;
+    top: .75rem;
+    right: .75rem;
+    background-color: #ffffff;
+    color: var(--brand-primary);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .25);
+}
+
+.li-banner-edit:hover {
+    background-color: #f3f3f3;
+}
+
+.li-hero-edit {
+    position: absolute;
+    top: .75rem;
+    right: 1rem;
+}
+
+/* ---------- Secciones ---------- */
+.li-section {
+    padding: 1.25rem 1.5rem;
+}
+
+.li-section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: .75rem;
+}
+
+.li-section-head h2 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.li-count {
+    font-size: .8rem;
+    font-weight: 600;
+    color: #666666;
+    margin-left: .35rem;
+}
+
+.li-items {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.li-items li {
+    display: flex;
+    gap: .9rem;
+    align-items: center;
+}
+
+.li-item-title {
+    font-weight: 600;
+    margin: 0;
+}
+
+.li-item-sub {
+    font-size: .85rem;
+    color: #666666;
+    margin: 0;
+}
+
+.li-chip {
+    display: inline-flex;
+    align-items: center;
+    background-color: var(--brand-bg);
+    color: var(--brand-primary);
+    border: 1px solid #d7ddef;
+    border-radius: 999px;
+    padding: .25rem .8rem;
+    font-size: .88rem;
+    font-weight: 600;
+}
+
+/* ---------- Opiniones ---------- */
+.li-rating-resumen {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #ececec;
+}
+
+.li-rating-numero {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--brand-primary);
+    line-height: 1;
+}
+
+.li-resenas {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.li-resenas > li {
+    display: flex;
+    gap: .75rem;
+    padding: .9rem 0;
+    border-bottom: 1px solid #ececec;
+}
+
+.li-resenas > li:last-child {
+    border-bottom: none;
+}
+
+.li-resenas > li.collapse:not(.show) {
+    display: none;
+}
+
+.li-more {
+    width: 100%;
+    border: none;
+    border-top: 1px solid #e0e0e0;
+    background: transparent;
+    color: #555555;
+    font-weight: 600;
+    padding: .85rem 0 0;
+    margin-top: .25rem;
+}
+
+.li-more:hover {
+    color: var(--brand-primary);
+}
+
+.li-avatar-sm,
+.li-avatar-md {
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: #e9ecef;
+    flex-shrink: 0;
+}
+
+.li-avatar-sm {
+    width: 40px;
+    height: 40px;
+}
+
+.li-avatar-md {
+    width: 56px;
+    height: 56px;
+}
+
+/* ---------- Barra lateral ---------- */
+.li-progress {
+    height: 8px;
+    border-radius: 999px;
+    background-color: var(--brand-bg);
+}
+
+.li-progress .progress-bar {
+    background-color: var(--brand-primary-light);
+    border-radius: 999px;
+}
+
+.li-todo {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+}
+
+.li-todo a {
+    color: var(--brand-primary-light);
+    font-weight: 600;
+    font-size: .9rem;
+    text-decoration: none;
+}
+
+.li-todo a:hover {
+    text-decoration: underline;
+}
+
+.li-sugeridos {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.li-sugeridos li {
+    padding: .75rem 0;
+    border-bottom: 1px solid #ececec;
+}
+
+.li-sugeridos li:first-child {
+    padding-top: 0;
+}
+
+.li-sugeridos li:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.li-sugeridos a:hover .li-item-title {
+    color: var(--brand-primary-light);
+    text-decoration: underline;
+}
+
+.li-sugeridos .li-item-title {
+    color: #1a1a1a;
+}
+
+/* ---------- Modal de contacto ---------- */
+.li-contacto {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+}
+
+.li-contacto li {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+}
+
+.li-contacto i {
+    width: 1.25rem;
+    text-align: center;
+    color: var(--brand-primary);
+}
+
+/* ---------- Estrellas ---------- */
+.perfil-li .estrellas {
+    color: #f5a623;
+    display: inline-flex;
+    align-items: center;
+    gap: 1px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 575.98px) {
+    .li-banner { height: 120px; }
+    .li-avatar { width: 112px; height: 112px; margin-top: -64px; }
+    .li-hero-body { padding: 0 1rem 1.25rem; }
+    .li-section { padding: 1.1rem 1rem; }
+}

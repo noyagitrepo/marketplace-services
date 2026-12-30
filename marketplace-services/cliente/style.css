@@ -1,0 +1,118 @@
+/* Estilos específicos de la sección "cliente".
+   El header, el footer y la base de las tarjetas de perfil se
+   resuelven con Bootstrap + includes/style.css. Acá quedan los
+   detalles visuales propios de la home del cliente: eyebrow del
+   título, botón CTA, ranking de perfiles, estrellas, barras de
+   servicios y tarjetas de opiniones. */
+
+/* ---------- Eyebrow / divisor de sección ---------- */
+.section-eyebrow {
+    color: var(--brand-primary-light);
+    font-weight: 700;
+    font-size: .8rem;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    margin: 0;
+}
+
+.section-divider {
+    border: none;
+    border-top: 2px solid #e3e7f3;
+    opacity: 1;
+}
+
+/* ---------- Botón CTA principal ---------- */
+.btn-cta {
+    border-radius: 999px;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+}
+
+/* ---------- Estado vacío ----------
+   La base (.empty-state / .empty-state-icon / .empty-state-compact)
+   vive en includes/style.css porque la usan tanto cliente como
+   técnico. Acá queda la variante propia del cliente (con ranking). */
+
+/* ---------- Tarjetas de perfiles frecuentes (con ranking) ---------- */
+.profile-card-ranked {
+    padding-top: 2.25rem !important;
+}
+
+.rank-badge {
+    position: absolute;
+    top: .75rem;
+    left: .75rem;
+    background-color: var(--brand-bg);
+    color: var(--brand-primary);
+    font-size: .72rem;
+    font-weight: 700;
+    padding: .2rem .6rem;
+    border-radius: 999px;
+}
+
+.rank-badge-top {
+    background-color: #fff4d6;
+    color: #a9740a;
+}
+
+.empty-state-slot {
+    padding: 2rem 1.25rem;
+    min-height: 100%;
+}
+
+/* ---------- Estrellas de calificación ---------- */
+
+.icono-dato {
+    color: var(--brand-primary-light);
+    width: 1rem;
+    text-align: center;
+}
+
+/* ---------- Servicios destacados (barra de popularidad) ---------- */
+.servicio-item {
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    padding: .85rem 1rem;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.servicio-progress {
+    height: 8px;
+    border-radius: 999px;
+    background-color: var(--brand-bg);
+}
+
+.servicio-progress .progress-bar {
+    background-color: var(--brand-accent);
+    border-radius: 999px;
+}
+
+/* ---------- Tarjetas de opiniones ---------- */
+.opinion-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.quote-icon {
+    position: absolute;
+    top: .6rem;
+    right: .9rem;
+    font-size: 1.6rem;
+    color: var(--brand-bg);
+    z-index: 0;
+}
+
+/* Ranking de servicios destacados: oro, plata y bronce para el top 3; azul para el resto. */
+.servicio-item.rango-oro    { border-left: 5px solid #d4a017; }
+.servicio-item.rango-plata  { border-left: 5px solid #9aa5b1; }
+.servicio-item.rango-bronce { border-left: 5px solid #b0702f; }
+.servicio-item.rango-azul   { border-left: 5px solid #2f6fdb; }
+.servicio-item.rango-oro    .servicio-nombre { color: #b8860b; }
+.servicio-item.rango-plata  .servicio-nombre { color: #6c7a89; }
+.servicio-item.rango-bronce .servicio-nombre { color: #9a5b1f; }
+.servicio-item.rango-azul   .servicio-nombre { color: #2f6fdb; }
+.servicio-item.rango-oro    .progress-bar { background-color: #d4a017; }
+.servicio-item.rango-plata  .progress-bar { background-color: #9aa5b1; }
+.servicio-item.rango-bronce .progress-bar { background-color: #b0702f; }
+.servicio-item.rango-azul   .progress-bar { background-color: #2f6fdb; }
